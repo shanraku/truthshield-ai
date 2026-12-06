@@ -1,2 +1,70 @@
-# truthshield-ai
-Universal Digital Authenticity &amp; Fake Media Detection Platform
+# TruthShield AI
+
+**Universal Digital Authenticity & Fake Media Detection Platform**
+
+TruthShield AI is being developed as an evidence-first workspace to help people examine digital images, videos, audio and online claims. Its goal is to make authenticity checks more transparent by showing what was inspected, what evidence was observed, how findings should be interpreted, and what remains uncertain.
+
+> **Current status:** Stage 1 frontend prototype. The website is a visual foundation only. File selection is local to the browser; no file is uploaded, analyzed, or classified yet.
+
+## Product principles
+
+- Evidence before conclusions.
+- Observations are kept separate from interpretations.
+- Confidence and limitations are disclosed.
+- A detector score is never treated as proof by itself.
+- Privacy and secure file handling are designed in from the beginning.
+- Free and open-source tools are preferred where practical.
+
+## Current features
+
+- Responsive landing page and mobile navigation.
+- Overview of planned image, video, audio and claim-verification capabilities.
+- Prototype file picker that displays the selected filename and size.
+- Staged development roadmap.
+
+## Project structure
+
+```text
+truthshield-ai/
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+├── docs/
+│   └── ROADMAP.md
+├── index.html
+├── .gitignore
+└── LICENSE
+```
+
+## Run locally
+
+No build tools are required for the current frontend prototype.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. For local development, you may also serve the folder with a simple static web server.
+
+## Planned technology direction
+
+- **Frontend:** HTML, CSS and JavaScript for the initial prototype.
+- **API:** Python and FastAPI.
+- **Image/video processing:** Pillow, OpenCV and FFmpeg where appropriate.
+- **Audio analysis:** signal-processing libraries and evaluated models.
+- **Provenance:** C2PA Content Credentials where supported.
+- **Data:** PostgreSQL / Supabase when persistence is introduced.
+
+Technology choices will be validated during implementation; no detection model is claimed to be integrated at this stage.
+
+## Development roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for the staged plan.
+
+## Security and privacy
+
+Never commit API keys, passwords, private media or personal data. The future backend must validate file contents, enforce upload limits, use safe temporary storage and clearly explain retention. The public prototype does not currently accept uploads.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
