@@ -4,7 +4,7 @@
 
 TruthShield AI is being developed as an evidence-first workspace to help people examine digital images, videos, audio and online claims. Its goal is to make authenticity checks more transparent by showing what was inspected, what evidence was observed, how findings should be interpreted, and what remains uncertain.
 
-> **Current status:** Stage 1 frontend prototype. The website is a visual foundation only. File selection is local to the browser; no file is uploaded, analyzed, or classified yet.
+ > **Current status:** Stage 2 image-evidence API foundation added. The backend validates supported image formats, extracts selected EXIF fields and optionally calls the C2PA CLI when installed. The browser UI is still a prototype and is not yet connected to this API. No AI image detector or real/fake verdict is implemented.
 
 ## Product principles
 
@@ -26,7 +26,7 @@ TruthShield AI is being developed as an evidence-first workspace to help people 
 
 ```text
 truthshield-ai/
-├── assets/
+├── backend/\n│   ├── app/\n│   │   └── main.py\n│   ├── tests/\n│   │   └── test_images.py\n│   ├── requirements.txt\n│   └── README.md\n├── assets/
 │   ├── css/
 │   │   └── style.css
 │   └── js/
@@ -55,7 +55,7 @@ No build tools are required for the current frontend prototype.
 - **Provenance:** C2PA Content Credentials where supported.
 - **Data:** PostgreSQL / Supabase when persistence is introduced.
 
-Technology choices will be validated during implementation; no detection model is claimed to be integrated at this stage.
+Technology choices will be validated during implementation. No detection model is integrated; the API explicitly reports authenticity as not assessed.
 
 ## Development roadmap
 
@@ -63,7 +63,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the staged plan.
 
 ## Security and privacy
 
-Never commit API keys, passwords, private media or personal data. The future backend must validate file contents, enforce upload limits, use safe temporary storage and clearly explain retention. The public prototype does not currently accept uploads.
+Never commit API keys, passwords, private media or personal data. The future backend must validate file contents, enforce upload limits, use safe temporary storage and clearly explain retention. The browser prototype is not connected to the API. The API accepts files only when run by a developer; do not deploy it publicly without the additional controls listed in `backend/README.md`.
 
 ## License
 
