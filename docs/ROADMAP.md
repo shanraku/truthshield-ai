@@ -14,7 +14,7 @@ TruthShield AI must report observable evidence separately from interpretation. I
 - [ ] Extract available EXIF metadata
 - [ ] Inspect C2PA Content Credentials when present and supported
 - [ ] Add a validated detector only after selecting and evaluating a suitable model
-- [ ] Produce a report separating observations, interpretation and limitations
+- [x] Produce a report separating observations, interpretation, confidence and limitations
 
 ## Stage 3 — Video examination
 - [ ] Safe video ingestion and duration limits
@@ -49,4 +49,4 @@ TruthShield AI must report observable evidence separately from interpretation. I
 - [ ] Monetization only after the core product is tested and useful
 
 ## Current release notice
-The Stage 1 website is a visual prototype. Selecting a file does not upload it, inspect it, or determine whether it is authentic.
+The Stage 1 website is a visual prototype. Selecting a file does not upload it, inspect it, or determine whether it is authentic.\n\n### Stage 2 implementation note\nThe FastAPI endpoint is available at `POST /api/v1/images/analyze`. See `backend/README.md` and `docs/IMAGE-EVIDENCE-MVP.md`. The frontend is not connected yet; there is no AI detector or authenticity verdict. Tests are included but must be run in a Python environment before deployment.\n
