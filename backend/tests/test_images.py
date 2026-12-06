@@ -3,7 +3,7 @@ import io
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.main import app
+from backend.app.main import app
 
 client = TestClient(app)
 
