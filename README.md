@@ -19,14 +19,25 @@ TruthShield AI is being developed as an evidence-first workspace to help people 
 
 - Responsive landing page and mobile navigation.
 - Overview of planned image, video, audio and claim-verification capabilities.
-- Prototype file picker that displays the selected filename and size.
+- Prototype file picker that displays the selected filename and size (not yet connected to the API).
+- FastAPI image evidence endpoint with decoded-format validation and upload limits.
+- Selected EXIF extraction with GPS values redacted.
+- Optional C2PA CLI inspection attempt with explicit unavailable/error states.
+- API tests and image report semantics documentation.
 - Staged development roadmap.
 
 ## Project structure
 
 ```text
 truthshield-ai/
-├── backend/\n│   ├── app/\n│   │   └── main.py\n│   ├── tests/\n│   │   └── test_images.py\n│   ├── requirements.txt\n│   └── README.md\n├── assets/
+├── backend/\n│   ├── app/\n│   │   └── main.py\n│   ├── tests/\n│   │   └── test_images.py\n│   ├── requirements.txt\n│   └── README.md\n├── backend/
+│   ├── app/
+│   │   └── main.py
+│   ├── tests/
+│   │   └── test_images.py
+│   ├── requirements.txt
+│   └── README.md
+├── assets/
 │   ├── css/
 │   │   └── style.css
 │   └── js/
