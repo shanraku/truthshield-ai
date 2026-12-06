@@ -1,0 +1,77 @@
+import io
+
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def make_image(image_format="PNG", exif=None):
+    image = Image.new("RGB", (24, 16), color=(30, 90, 140))
+    output = io.BytesIO()
+    image.save(output, format=image_format, exif=exif or b"")
+    return output.getvalue()
+
+
+def test_health_endpoint():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+
+
+def test_valid_png_returns_observations_not_verdict():
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("sample.png", make_image(), "image/png")},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["observations"]["detected_format"] == "PNG"
+    assert body["observations"]["width_pixels"] == 24
+    assert body["observations"]["height_pixels"] == 16
+    assert body["confidence"]["authenticity_verdict"] == "not_assessed"
+    assert any("No AI-generated-image detector" in item for item in body["limitations"])
+
+
+def test_mime_header_does_not_override_real_file_type():
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("not-really.jpg", make_image("PNG"), "image/jpeg")},
+    )
+    assert response.status_code == 200
+    assert response.json()["observations"]["detected_format"] == "PNG"
+
+
+def test_rejects_non_image_payload():
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("notes.txt", b"this is not an image", "text/plain")},
+    )
+    assert response.status_code == 400
+
+
+def test_rejects_unsupported_image_format():
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("sample.gif", make_image("GIF"), "image/gif")},
+    )
+    assert response.status_code == 415
+
+
+def test_rejects_empty_file():
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("empty.png", b"", "image/png")},
+    )
+    assert response.status_code == 400
+
+
+def test_rejects_file_over_limit():
+    oversized = b"x" * (10 * 1024 * 1024 + 1)
+    response = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("large.png", oversized, "image/png")},
+    )
+    assert response.status_code == 413
