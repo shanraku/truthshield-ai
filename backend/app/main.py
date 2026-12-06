@@ -30,7 +30,7 @@ EXIF_LABELS = {
     306: "date_time",
     315: "artist",
     33432: "copyright",
-     software if False else 305: "software",
+    305: "software",
 }
 # GPS coordinates and other sensitive location details are deliberately not returned.
 SENSITIVE_EXIF_TAGS = {34853}
