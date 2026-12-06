@@ -4,7 +4,7 @@
 
 TruthShield AI is being developed as an evidence-first workspace to help people examine digital images, videos, audio and online claims. Its goal is to make authenticity checks more transparent by showing what was inspected, what evidence was observed, how findings should be interpreted, and what remains uncertain.
 
- > **Current status:** Stage 2 image-evidence API foundation added. The backend validates supported image formats, extracts selected EXIF fields and optionally calls the C2PA CLI when installed. The browser UI is still a prototype and is not yet connected to this API. No AI image detector or real/fake verdict is implemented.
+> **Current status:** Stage 2 image-evidence API foundation added. The backend validates supported image formats, extracts selected EXIF fields and optionally calls the C2PA CLI when installed. The browser UI is still a prototype and is not yet connected to this API. No AI image detector or real/fake verdict is implemented.
 
 ## Product principles
 
