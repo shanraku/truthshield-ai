@@ -10,9 +10,10 @@ TruthShield AI must report observable evidence separately from interpretation. I
 - [ ] Review layout on mobile and desktop
 
 ## Stage 2 — Image evidence MVP
-- [ ] Validate image type and file size on the server
-- [ ] Extract available EXIF metadata
-- [ ] Inspect C2PA Content Credentials when present and supported
+- [x] Validate decoded image type and enforce a 10 MB / 40 megapixel limit in the API
+- [x] Extract selected EXIF metadata and redact GPS coordinates
+- [x] Add optional C2PA CLI inspection attempt with explicit not-checked/error states
+- [ ] Validate C2PA signatures, manifests and trust chain independently
 - [ ] Add a validated detector only after selecting and evaluating a suitable model
 - [x] Produce a report separating observations, interpretation, confidence and limitations
 
@@ -49,4 +50,7 @@ TruthShield AI must report observable evidence separately from interpretation. I
 - [ ] Monetization only after the core product is tested and useful
 
 ## Current release notice
-The Stage 1 website is a visual prototype. Selecting a file does not upload it, inspect it, or determine whether it is authentic.\n\n### Stage 2 implementation note\nThe FastAPI endpoint is available at `POST /api/v1/images/analyze`. See `backend/README.md` and `docs/IMAGE-EVIDENCE-MVP.md`. The frontend is not connected yet; there is no AI detector or authenticity verdict. Tests are included but must be run in a Python environment before deployment.\n
+The website remains a visual prototype. Selecting a file in the browser does not upload it or connect to the API.
+
+### Stage 2 implementation note
+The FastAPI endpoint is available at `POST /api/v1/images/analyze`. See `backend/README.md` and `docs/IMAGE-EVIDENCE-MVP.md`. The frontend is not connected yet; there is no AI detector or authenticity verdict. Tests are included but must be run in a Python environment before deployment.
