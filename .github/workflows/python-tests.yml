@@ -16,6 +16,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Push events can reference an earlier commit when several commits
+          # arrive close together. Fetch full history so that SHA is available.
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
