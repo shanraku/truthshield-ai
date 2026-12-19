@@ -35,6 +35,19 @@ def test_valid_png_returns_observations_not_verdict():
     assert any("No AI-generated-image detector" in item for item in body["limitations"])
 
 
+def test_frontend_origin_can_call_image_api():
+    response = client.options(
+        "/api/v1/images/analyze",
+        headers={
+            "Origin": "http://localhost:5500",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5500"
+
+
 def test_mime_header_does_not_override_real_file_type():
     response = client.post(
         "/api/v1/images/analyze",
