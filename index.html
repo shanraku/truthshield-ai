@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d1b">
   <meta name="description" content="TruthShield AI helps examine digital media authenticity with transparent, evidence-based analysis.">
+  <meta name="truthshield-api-base" content="http://127.0.0.1:8000">
   <title>TruthShield AI — Verify What You See</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,25 +53,30 @@
       <div><span class="cap-icon">◎</span><b>Online claims</b><small>Source cross-checking</small></div>
     </section>
     <section class="analyze-section section-wrap" id="analyze">
-      <div class="section-heading"><div class="eyebrow">THE ANALYSIS WORKSPACE</div><h2>Start with the evidence.</h2><p>Choose a media file to prepare a future analysis. This first release is a UI foundation; it does not yet run authenticity detection.</p></div>
+      <div class="section-heading"><div class="eyebrow">THE ANALYSIS WORKSPACE</div><h2>Start with the evidence.</h2><p>Upload an image to inspect its decoded format, dimensions, selected metadata and optional provenance information. No authenticity verdict is produced.</p></div>
       <div class="upload-panel">
-        <div class="upload-icon">＋</div><h3>Bring a file into the workspace</h3><p>Image, video or audio files can be selected for the prototype interface.</p>
-        <label class="button button-primary file-button" for="mediaFile">Choose a file</label><input id="mediaFile" type="file" accept="image/*,video/*,audio/*">
+        <div class="upload-icon">＋</div><h3>Examine an image</h3><p>JPEG, PNG, WEBP, TIFF or BMP · Maximum 10 MB</p>
+        <label class="button button-primary file-button" for="mediaFile">Choose an image</label><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/tiff,image/bmp">
         <div class="file-status" id="fileStatus" role="status" aria-live="polite">No file selected</div>
-        <div class="upload-foot">Please do not upload private or sensitive media to this prototype.</div>
+        <div class="upload-foot">Use non-sensitive sample images during this prototype. Files are sent to your configured API server for inspection.</div>
       </div>
+      <section class="evidence-report" id="evidenceReport" aria-labelledby="reportTitle" aria-live="polite" hidden>
+        <h3 id="reportTitle">Image evidence report</h3>
+        <p class="report-disclaimer">Technical observations only. This report does not determine whether an image is authentic, manipulated or AI-generated.</p>
+        <div id="reportContent"></div>
+      </section>
     </section>
     <section class="how-section section-wrap" id="how-it-works">
       <div class="section-heading"><div class="eyebrow">A CLEARER PROCESS</div><h2>From file to understandable findings.</h2></div>
       <div class="steps-grid">
-        <article class="step-card"><span>01</span><h3>Submit</h3><p>Select a media file or enter a claim for examination.</p></article>
-        <article class="step-card"><span>02</span><h3>Examine</h3><p>Inspect available metadata, provenance and validated forensic signals.</p></article>
+        <article class="step-card"><span>01</span><h3>Submit</h3><p>Select a supported image file for examination.</p></article>
+        <article class="step-card"><span>02</span><h3>Examine</h3><p>Inspect available metadata, provenance and validated technical signals.</p></article>
         <article class="step-card"><span>03</span><h3>Understand</h3><p>Review findings, confidence, uncertainty and the limits of each method.</p></article>
       </div>
     </section>
     <section class="principles-section section-wrap" id="principles">
       <div><div class="eyebrow">OUR STANDARD</div><h2>No guesswork dressed up as certainty.</h2></div>
-      <p>TruthShield AI is being designed to distinguish observed evidence from interpretation. A detector score alone cannot prove that media is real or fake. Reports will explain what was checked, what was found and what remains unknown.</p>
+      <p>TruthShield AI distinguishes observed evidence from interpretation. A detector score alone cannot prove that media is real or fake. Reports explain what was checked, what was found and what remains unknown.</p>
     </section>
   </main>
   <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">T</span><span>TRUTH<span class="brand-accent">SHIELD</span><small> DIGITAL AUTHENTICITY</small></span></a><span>Built for a more informed digital world.</span><span>© 2026 TruthShield AI · Early prototype</span></footer>

@@ -2,9 +2,9 @@
 
 **Universal Digital Authenticity & Fake Media Detection Platform**
 
-TruthShield AI is being developed as an evidence-first workspace to help people examine digital images, videos, audio and online claims. Its goal is to make authenticity checks more transparent by showing what was inspected, what evidence was observed, how findings should be interpreted, and what remains uncertain.
+TruthShield AI is an evidence-first workspace for examining digital media. It separates observed technical evidence from interpretation, confidence and limitations.
 
-> **Current status:** Stage 2 image-evidence API foundation added. The backend validates supported image formats, extracts selected EXIF fields and optionally calls the C2PA CLI when installed. The browser UI is still a prototype and is not yet connected to this API. No AI image detector or real/fake verdict is implemented.
+> **Current status:** The browser image picker now calls the Stage 2 image-evidence API and renders its report. The API validates supported image formats, extracts selected EXIF fields and optionally calls the C2PA CLI when installed. No AI image detector or real/fake verdict is implemented.
 
 ## Product principles
 
@@ -18,63 +18,65 @@ TruthShield AI is being developed as an evidence-first workspace to help people 
 ## Current features
 
 - Responsive landing page and mobile navigation.
-- Overview of planned image, video, audio and claim-verification capabilities.
-- Prototype file picker that displays the selected filename and size (not yet connected to the API).
-- FastAPI image evidence endpoint with decoded-format validation and upload limits.
-- Selected EXIF extraction with GPS values redacted.
+- Image-only file picker with a 10 MB client-side size check.
+- Browser-to-FastAPI upload using multipart form data.
+- Structured report for image properties, selected EXIF, C2PA status, interpretation, confidence and limitations.
+- FastAPI image validation, upload limits and GPS EXIF redaction.
 - Optional C2PA CLI inspection attempt with explicit unavailable/error states.
-- API tests and image report semantics documentation.
-- Staged development roadmap.
+- Python API tests and JavaScript syntax check in GitHub Actions.
 
 ## Project structure
 
 ```text
 truthshield-ai/
-├── backend/\n│   ├── app/\n│   │   └── main.py\n│   ├── tests/\n│   │   └── test_images.py\n│   ├── requirements.txt\n│   └── README.md\n├── backend/
-│   ├── app/
-│   │   └── main.py
-│   ├── tests/
-│   │   └── test_images.py
+├── backend/
+│   ├── app/main.py
+│   ├── tests/test_images.py
 │   ├── requirements.txt
 │   └── README.md
 ├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js
-├── docs/
-│   └── ROADMAP.md
+│   ├── css/style.css
+│   └── js/app.js
+├── docs/ROADMAP.md
 ├── index.html
-├── .gitignore
-└── LICENSE
+└── .github/workflows/python-tests.yml
 ```
 
 ## Run locally
 
-No build tools are required for the current frontend prototype.
+Use two terminals from the repository root.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. For local development, you may also serve the folder with a simple static web server.
+**Terminal 1 — start the API:**
 
-## Planned technology direction
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+uvicorn app.main:app --app-dir backend --reload
+```
 
-- **Frontend:** HTML, CSS and JavaScript for the initial prototype.
-- **API:** Python and FastAPI.
-- **Image/video processing:** Pillow, OpenCV and FFmpeg where appropriate.
-- **Audio analysis:** signal-processing libraries and evaluated models.
-- **Provenance:** C2PA Content Credentials where supported.
-- **Data:** PostgreSQL / Supabase when persistence is introduced.
+**Terminal 2 — serve the frontend:**
 
-Technology choices will be validated during implementation. No detection model is integrated; the API explicitly reports authenticity as not assessed.
+```bash
+python -m http.server 5500
+```
+
+Open http://localhost:5500. The frontend sends images to http://127.0.0.1:8000 by default. Change the `truthshield-api-base` meta tag in `index.html` if your local API uses a different address.
+
+The API allows the two local frontend origins on port 5500 for development. Do not expose this configuration publicly without replacing it with your exact trusted frontend origin and adding authentication, rate limiting and deployment-level upload controls.
+
+## Report interpretation
+
+The report contains technical observations only. EXIF can be missing, altered or copied. C2PA information is shown only when the optional CLI returns data; missing credentials do not prove manipulation, and a manifest does not by itself prove the depicted scene is true. The API explicitly reports authenticity as not assessed.
 
 ## Development roadmap
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for the staged plan.
+See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Security and privacy
 
-Never commit API keys, passwords, private media or personal data. The future backend must validate file contents, enforce upload limits, use safe temporary storage and clearly explain retention. The browser prototype is not connected to the API. The API accepts files only when run by a developer; do not deploy it publicly without the additional controls listed in `backend/README.md`.
+Never commit API keys, passwords, private media or personal data. The API validates decoded image content, enforces a 10 MB upload limit and redacts GPS values from returned EXIF. The current API is a development prototype; do not deploy it publicly without additional security controls. Uploaded bytes are processed in memory and a temporary file is used only for the optional C2PA CLI attempt.
 
 ## License
 
