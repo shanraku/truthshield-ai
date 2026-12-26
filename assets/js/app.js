@@ -4,6 +4,7 @@ const mediaFile = document.querySelector("#mediaFile");
 const fileStatus = document.querySelector("#fileStatus");
 const evidenceReport = document.querySelector("#evidenceReport");
 const reportContent = document.querySelector("#reportContent");
+const { filterEvidenceEntries } = window.TruthShieldReportUtils;
 const API_BASE_URL = document.querySelector('meta[name="truthshield-api-base"]')?.content || "http://127.0.0.1:8000";
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
@@ -20,21 +21,23 @@ mainNav?.querySelectorAll("a").forEach((link) => {
 });
 
 function addReportSection(title, entries) {
-  if (!entries || (Array.isArray(entries) && entries.length === 0)) return;
+  const filteredEntries = filterEvidenceEntries(entries);
+  if (!filteredEntries) return;
+
   const section = document.createElement("section");
   section.className = "report-section";
   const heading = document.createElement("h4");
   heading.textContent = title;
   section.append(heading);
   const list = document.createElement("dl");
-  if (Array.isArray(entries)) {
-    entries.forEach((entry) => {
+  if (Array.isArray(filteredEntries)) {
+    filteredEntries.forEach((entry) => {
       const item = document.createElement("dd");
       item.textContent = String(entry);
       list.append(item);
     });
   } else {
-    Object.entries(entries).forEach(([key, value]) => {
+    Object.entries(filteredEntries).forEach(([key, value]) => {
       const term = document.createElement("dt");
       term.textContent = key.replaceAll("_", " ");
       const description = document.createElement("dd");
