@@ -1,3 +1,4 @@
+import hashlib
 import io
 
 from fastapi.testclient import TestClient
@@ -22,17 +23,34 @@ def test_health_endpoint():
 
 
 def test_valid_png_returns_observations_not_verdict():
+    image_bytes = make_image()
     response = client.post(
         "/api/v1/images/analyze",
-        files={"file": ("sample.png", make_image(), "image/png")},
+        files={"file": ("sample.png", image_bytes, "image/png")},
     )
     assert response.status_code == 200
     body = response.json()
     assert body["observations"]["detected_format"] == "PNG"
     assert body["observations"]["width_pixels"] == 24
     assert body["observations"]["height_pixels"] == 16
+    assert body["observations"]["sha256"] == hashlib.sha256(image_bytes).hexdigest()
     assert body["confidence"]["authenticity_verdict"] == "not_assessed"
     assert any("No AI-generated-image detector" in item for item in body["limitations"])
+    assert any("SHA-256" in item for item in body["limitations"])
+
+
+def test_sha256_is_reproducible_for_identical_uploaded_bytes():
+    image_bytes = make_image()
+    first = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("first.png", image_bytes, "image/png")},
+    )
+    second = client.post(
+        "/api/v1/images/analyze",
+        files={"file": ("second.png", image_bytes, "image/png")},
+    )
+    assert first.status_code == second.status_code == 200
+    assert first.json()["observations"]["sha256"] == second.json()["observations"]["sha256"]
 
 
 def test_frontend_origin_can_call_image_api():
