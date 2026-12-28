@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import os
 import shutil
@@ -166,6 +167,7 @@ async def analyze_image(file: UploadFile = File(...)) -> dict[str, Any]:
         "detected_format": image_format,
         "mime_type": FORMAT_MIME[image_format],
         "file_size_bytes": len(content),
+        "sha256": hashlib.sha256(content).hexdigest(),
         "width_pixels": width,
         "height_pixels": height,
         "exif": exif,
@@ -180,6 +182,7 @@ async def analyze_image(file: UploadFile = File(...)) -> dict[str, Any]:
         "interpretation": [
             "The server decoded the file as an image and recorded the technical properties shown above.",
             "EXIF metadata can be missing, edited, stripped or copied; it does not prove who created an image or when it was created.",
+            "SHA-256 identifies the exact uploaded bytes; matching hashes indicate byte-for-byte equality, not image authenticity.",
         ],
         "confidence": {
             "image_decode": "high",
@@ -190,7 +193,9 @@ async def analyze_image(file: UploadFile = File(...)) -> dict[str, Any]:
             "No AI-generated-image detector is integrated.",
             "No real/fake verdict is produced.",
             "Metadata alone cannot establish authenticity.",
+            "A SHA-256 hash changes if any file byte changes and does not prove who created the image.",
             "GPS EXIF values are intentionally redacted for privacy.",
             "C2PA status depends on the optional CLI; tool output is not an independent authenticity guarantee.",
         ],
     }
+}
